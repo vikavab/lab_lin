@@ -29,7 +29,11 @@ jobs:
   build_rpm:
     needs: test_script
     runs-on: ubuntu-latest
-    container: fedora:latest
+    strategy:
+      matrix:
+        fedora_image: ['fedora:40', 'fedora:latests']
+    container:
+      image: ${{matrix.fedora_image }}
     steps:
       - uses: actions/checkout@v4
       - name: Cache DNF packages
@@ -61,11 +65,15 @@ jobs:
       - name: Upload RPM artifact
         uses: actions/upload-artifact@v4
         with:
-          name: rpm_package
+          name: rpm_package_${{ strategy.job-index }}
           path: ~/rpmbuild/RPMS/noarch/*.rpm
 
   build_deb:
-    runs-on: ubuntu-latest
+    needs: test_script
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -73,7 +81,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /var/cache/apt/archives
-          key: apt-${{ runner.os }}-${{ hashFiles('packaging/deb/debian/control') }}
+          key: apt-${{ matrix.os }}-${{ hashFiles('packaging/deb/debian/control') }}
 
       - name: Install build tools
         run: |
@@ -94,5 +102,5 @@ jobs:
       - name: Upload DEB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: deb_package
+          name: deb_package_${{ matrix.os }}
           path: build/*.deb
