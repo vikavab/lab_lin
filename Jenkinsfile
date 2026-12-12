@@ -59,6 +59,6 @@ pipeline {
     post {
         success { archiveArtifacts artifacts: '*.rpm, *.deb'; echo 'Build completed successfully!' }
         failure { echo 'Build failed!' }
-        always { cleanWs() }
+        always { sh 'rm -rf build *.rpm *.deb' }
     }
 }
