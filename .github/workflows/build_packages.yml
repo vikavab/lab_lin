@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        fedora_image: ['fedora:40', 'fedora:latests']
+        fedora_image: ['fedora:40', 'fedora:latest']
     container:
       image: ${{matrix.fedora_image }}
     steps:
