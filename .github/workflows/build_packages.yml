@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
- build_rpm:
+  build_rpm:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
