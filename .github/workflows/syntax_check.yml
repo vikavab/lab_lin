@@ -1,0 +1,15 @@
+name: Bash Syntax Check
+
+on: [push, pull_request]
+
+jobs:
+  check-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check bash scripts syntax
+        run: |
+          for script in lab_2/*.sh; do
+            echo "Checking $script..."
+            bash -n "$script"
+          done
