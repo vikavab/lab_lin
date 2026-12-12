@@ -32,11 +32,16 @@ jobs:
     container: fedora:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cache DNF packages
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/dnf
+          key: dnf-${{ runner.os }}-${{ hashFiles('packaging/rpm/count-files.spec') }}
 
       - name: Install build tools
         run: |
-          dnf install -y rpm-build rpmdevtools tar
-
+         dnf install -y --setopt=keepcache=True rpm-build rpmdevtools tar
+        
       - name: Setup RPM build environment
         run: rpmdev-setuptree
 
@@ -63,6 +68,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Cache APT packages
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: apt-${{ runner.os }}-${{ hashFiles('packaging/deb/debian/control') }}
 
       - name: Install build tools
         run: |
