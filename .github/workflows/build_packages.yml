@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build_rpm:
+ build_rpm:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
@@ -20,7 +20,8 @@ jobs:
 
       - name: Setup RPM build environment
         run: rpmdev-setuptree
-- name: Prepare sources
+
+      - name: Prepare sources
         run: |
           mkdir -p ~/rpmbuild/SOURCES/count-files-2.0
           cp count_files.sh count-files.conf count_files.1 ~/rpmbuild/SOURCES/count-files-2.0/
@@ -38,7 +39,8 @@ jobs:
         with:
           name: rpm_package
           path: ~/rpmbuild/RPMS/noarch/*.rpm
-build_deb:
+
+  build_deb:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
