@@ -1,0 +1,11 @@
+count-files (2.0-2) noble; urgency=medium
+
+  * Add /etc/count-files.conf configuration file and postinst/prerm scripts
+
+ -- Viktoriia Pavlenko <my.acc4homestudy@gmail.com>  Sat, 12 Dec 2026 18:45:00 +0200
+
+count-files (1.0-1) unstable; urgency=medium
+
+  * Initial release
+
+ -- Viktoriia Pavlenko <my.acc4homestudy@gmail.com>  Sat, 12 Dec 2026 18:25:00 +0200

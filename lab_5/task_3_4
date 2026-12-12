@@ -1,0 +1,15 @@
+Завдання 3 та 4
+Сторінка PPA: https://launchpad.net/~viktorylab/+archive/ubuntu/lab-lin
+Рядок підключення: `ppa:viktorylab/lab-lin`
+Команди для підключення репозиторію та встановлення пакета:
+sudo add-apt-repository ppa:viktorylab/lab-lin
+sudo apt update
+sudo apt install count-files
+
+Порівняння RPM та DEB
+У RPM усі метадані, етапи збірки та скрипти зібрані в одному .spec-файлі. 
+У DEB вони розділені на окремі файли в каталозі debian/ (control, rules, changelog, copyright, postinst, prerm).
+Для RPM використовуються rpmbuild і rpmlint (встановлення через rpm / dnf). 
+Для DEB — dh_make, dpkg-buildpackage і lintian (встановлення через dpkg / apt).
+RPM-репозиторії розгортаються локально через createrepo_с.
+DEB-пакети для Ubuntu публікуються у Launchpad PPA за допомогою GPG-підпису та утиліти dput.
