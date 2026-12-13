@@ -12,3 +12,10 @@
 ```bash
 ./lab_2/count_files.sh
 ./lab_2/count_files_adv.sh /etc conf rec
+```
+
+## Лабораторні роботи №7 та №8
+<img width="1188" height="693" alt="Знімок екрана 2026-12-13 030839" src="https://github.com/user-attachments/assets/b96f2781-751c-4d1d-88ea-cf691d35c5ed" />
+<img width="1196" height="725" alt="Знімок екрана 2026-12-13 031736" src="https://github.com/user-attachments/assets/0615cadc-4572-46c0-a0c3-3e7842df9eb7" />
+
+
