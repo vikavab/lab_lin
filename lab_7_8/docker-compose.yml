@@ -1,0 +1,108 @@
+services:
+  jenkins-master:
+    build: ./jenkins/master
+    container_name: jenkins-master
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - ./jenkins_data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    networks:
+      - jenkins-net
+
+  jenkins-agent:
+    build: ./jenkins/agent
+    container_name: jenkins-agent
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-1
+      - JENKINS_SECRET=6c3bb46ba73ed4d8206bd05f9987bc6d36dc6c0fedd1c6265649daa0b5a944ae
+    networks:
+      - jenkins-net
+
+
+  jenkins-agent-docs:
+    build: ./jenkins/agent-docs
+    container_name: jenkins-agent-docs
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-docs
+      - JENKINS_SECRET=aaa5d82170191c11a3d168160aa090a0a61eabf3e16aca1aebc43d39834719c2
+    networks:
+      - jenkins-net
+
+  jenkins-agent-net:
+    build: ./jenkins/agent-net
+    container_name: jenkins-agent-net
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-net
+      - JENKINS_SECRET=8b7a9b8440ea76b576cccc2d20929e20175aef02ba250cbfc28a8e2575d527a3
+    networks:
+      - jenkins-net
+
+  jenkins-agent-python:
+    build: ./jenkins/agent-python
+    container_name: jenkins-agent-python
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-python
+      - JENKINS_SECRET=e830b46bda756179f48783ccd9e4cee20e1662c8efacfe8f62ae8779a056640c
+    networks:
+      - jenkins-net
+
+  jenkins-agent-security:
+    build: ./jenkins/agent-security
+    container_name: jenkins-agent-security
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-security
+      - JENKINS_SECRET=712b44810e96f21f41e26ba3876dc4b7682326abf80e20b7e5e0d799fc35da6a
+    networks:
+      - jenkins-net
+
+  jenkins-agent-web:
+    build: ./jenkins/agent-web
+    container_name: jenkins-agent-web
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-web
+      - JENKINS_SECRET=4fe60775a24c7aaba44d9d48ac61684ceb792ce5eb679014db0d210cd0d41ac8
+    networks:
+      - jenkins-net
+
+
+  jenkins-nginx:
+    image: nginx:alpine
+    container_name: jenkins-nginx
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - jenkins-master
+    networks:
+      - jenkins-net
+
+volumes:
+  jenkins_home:
+
+networks:
+  jenkins-net:
+    driver: bridge
