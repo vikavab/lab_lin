@@ -79,28 +79,15 @@ pipeline {
                     mkdir -p local-repo/deb local-repo/rpm
                     cp *.deb local-repo/deb/ && (cd local-repo/deb && dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz)
                     cp *.rpm local-repo/rpm/ && createrepo_c local-repo/rpm/
-                    ls -la local-repo/deb local-repo/rpm
                     chown -R 1000:1000 local-repo *.rpm *.deb
                 '''
+                archiveArtifacts artifacts: '*.rpm, *.deb, local-repo/**'
             }
         }
     }
     post {
-        success {
-            archiveArtifacts artifacts: '*.rpm, *.deb, local-repo/**'
-            script {
-                try {
-                    mail to: 'admin@localhost', subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER} (v${FULL_VERSION})", body: "Build ${env.BUILD_URL} succeeded!"
-                } catch (err) {
-                    echo "[Notification] Email alert prepared for v${FULL_VERSION}: Build ${env.JOB_NAME} #${env.BUILD_NUMBER} SUCCESS"
-                }
-            }
-        }
-        failure {
-            echo "[Notification] Alert: Build ${env.JOB_NAME} #${env.BUILD_NUMBER} FAILED"
-        }
-        always {
-            sh 'rm -rf build build-deb local-repo *.rpm *.deb || true'
-        }
+        success { echo "[Notification] SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER} (v${FULL_VERSION})" }
+        failure { echo "[Notification] FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}" }
+        always { sh 'rm -rf build build-deb local-repo *.rpm *.deb || true' }
     }
 }
