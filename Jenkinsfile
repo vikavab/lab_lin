@@ -19,12 +19,12 @@ pipeline {
         stage('Static Analysis (ShellCheck)') {
             agent { docker { image 'koalaman/shellcheck-alpine:stable'; args '-u root'; reuseNode true } }
             steps {
-                sh 'shellcheck -S error count_files.sh'
+                sh 'shellcheck -S error scripts/count_files.sh'
             }
         }
         stage('Test Script') {
             steps {
-                sh 'chmod +x count_files.sh && bash -n count_files.sh && ./count_files.sh'
+                sh 'chmod +x scripts/count_files.sh && bash -n scripts/count_files.sh && ./scripts/count_files.sh'
             }
         }
         stage('Build Packages (Parallel)') {
@@ -35,7 +35,7 @@ pipeline {
                         sh '''
                             dnf install -y rpm-build rpmdevtools && rpmdev-setuptree
                             mkdir -p ~/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}
-                            cp count_files.sh count-files.conf count_files.1 ~/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}/
+                            cp scripts/count_files.sh count-files.conf count_files.1 ~/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}/
                             tar czvf ~/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}.tar.gz -C ~/rpmbuild/SOURCES ${PACKAGE_NAME}-${PACKAGE_VERSION}
                             cp ${WORKSPACE}/packaging/rpm/count-files.spec ~/rpmbuild/SPECS/
                             rpmbuild --define "release ${BUILD_RELEASE}" -ba ~/rpmbuild/SPECS/count-files.spec
@@ -49,7 +49,7 @@ pipeline {
                         sh '''
                             apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential debhelper devscripts
                             mkdir -p build-deb/${PACKAGE_NAME}-${PACKAGE_VERSION}
-                            cp count_files.sh count-files.conf count_files.1 build-deb/${PACKAGE_NAME}-${PACKAGE_VERSION}/
+                            cp scripts/count_files.sh count-files.conf count_files.1 build-deb/${PACKAGE_NAME}-${PACKAGE_VERSION}/
                             cp -r packaging/deb/debian build-deb/${PACKAGE_NAME}-${PACKAGE_VERSION}/
                             (cd build-deb/${PACKAGE_NAME}-${PACKAGE_VERSION} && dpkg-buildpackage -us -uc -b)
                             cp build-deb/*.deb ${WORKSPACE}/

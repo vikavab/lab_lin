@@ -10,15 +10,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check syntax and permissions
         run: |
-          chmod +x count_files.sh
-          bash -n count_files.sh
+          chmod +x scripts/count_files.sh
+          bash -n scripts/count_files.sh
       - name: Run functional tests
         run: |
           mkdir -p test_dir
           touch test_dir/a.txt test_dir/b.txt
-          OUTPUT=$(./count_files.sh test_dir)
+          OUTPUT=$(./scripts/count_files.sh test_dir)
           echo "$OUTPUT" | grep -q "2"
-          if ./count_files.sh non_existent_dir 2>/dev/null; then
+          if ./scripts/count_files.sh non_existent_dir 2>/dev/null; then
             exit 1
           fiexit 1
 
